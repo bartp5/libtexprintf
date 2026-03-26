@@ -69,8 +69,8 @@ const KEYWORD   Keys[] = {
 	{"\\phantom",  	PD_PHANTOM     	, 1, 0},
 	{"\\vphantom",  PD_VPHANTOM   	, 1, 0},
 	{"\\hphantom",  PD_HPHANTOM    	, 1, 0},
-	{"\\limits",  	PD_LIMITS      , 1, 0},
-	{"\\nolimits",  PD_NOLIMITS    , 1, 0},
+	{"\\limits",  	PD_LIMITS      , 0, 0},
+	{"\\nolimits",  PD_NOLIMITS    , 0, 0},
 	{"\\lim",  		PD_LIM   		, 0, 0},
 	{"\\over", 		PD_OVER   		, 0, 0},
 	{"\\choose", 	PD_CHOOSE  		, 0, 0},
@@ -182,7 +182,6 @@ const KEYWORD   Keys[] = {
 	/* commands to ignore */
 	{"\\mathop",      	PD_NSPACE    	, 0, 0}, /* with libtexprintf the \limits command always works, so we ignore this */
 	{"\\mathord",      	PD_NSPACE    	, 0, 0}, /* with libtexprintf everything is ordinary! (not sure what mathord actually does...) */
-	{"\\kern",      	PD_NSPACE    	, 0, 0}, /* this I suppose I should implement at least for positive space */
 	{"\\displaystyle", 	PD_NSPACE    	, 0, 0}, /* cannot change font size */
 	// end
 	{NULL, 			PD_NONE 		, 0, 0},

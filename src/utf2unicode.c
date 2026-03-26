@@ -97,7 +97,6 @@ int main(int argc, char **argv)
 			{
 				printf("%s%s\t0x%05X\t", p, buffer+j, U);
 				P=LookupCombining_PRSDEF(U);
-				printf("%d %d\n", P, PD_NONE);
 			}
 			else
 			{

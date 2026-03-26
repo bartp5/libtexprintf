@@ -2767,7 +2767,13 @@ macro_def * CollectMacros(char *string, char **next)
 	
 	StoreErrState();
 	p=string;
+	while (*p==' ') // skip white space
+		p++;
+	if (*p!='\\')
+		return macrolist;
+		
 	T=Lexer(p, F);
+		
 	while (T.P==PD_MACRO)
 	{
 		StoreErrState();
@@ -2801,19 +2807,41 @@ macro_def * CollectMacros(char *string, char **next)
 	(*next)=p;
 	FreeToken(T);
 	RestoreErrState();
+	if (i==0)
+	{
+		free(macrolist); // no macros skip macro processing
+		return NULL;
+	}
 	return macrolist;
 }
 
 char * UserMacroProcesssor(char *string)
 {
 	macro_def * macrolist;
-	char *new;
+	char *new=NULL;
 	
 	macrolist=CollectMacros(string, &new);
-	new=MacroProcessor(new, macrolist);// allocates and fills new
-	FreeMacros(macrolist);
-	free(macrolist);
-	return new;	
+	if (macrolist&&new)
+	{
+		new=MacroProcessor(new, macrolist);// allocates and fills new
+		FreeMacros(macrolist);
+		free(macrolist);	
+		return new;
+	}
+	else
+	{
+		size_t len;
+		if (macrolist)
+		{
+			FreeMacros(macrolist);
+			free(macrolist);
+		}
+		len=strlen(string);
+		new = malloc(len+1);
+		if (!new) return NULL;
+		memcpy(new, string, len+1);	
+		return new;
+	}
 }
 
 char * PreProcessor(char *string)
@@ -2821,6 +2849,9 @@ char * PreProcessor(char *string)
 	char *res, *tmp;
 	// user macros override all other definitions
 	res=UserMacroProcesssor(string);
+	if (!res)
+		return NULL;
+		
 	
 	// built-in macros follow
 	tmp=res;

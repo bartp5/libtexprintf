@@ -123,11 +123,11 @@ const KEYWORD   Keys[] = {
 	{"\\acute",     PD_COMB_ACUTE        , 1, 0},
 	{"\\'",         PD_COMB_ACUTE       	, 1, 0},
 	{"\\hat",       PD_COMB_HAT          , 1, 0},
-	{"\\^",         PD_COMB_HAT          , 1, 0},
+	//{"\\^",         PD_COMB_HAT          , 1, 0}, does not work
 	{"\\widehat",   PD_COMB_HAT          , 1, 0}, // we cannot scale so it is just the same as hat
 	{"\\tilde",     PD_COMB_TILDE        , 1, 0},
 	{"\\widetilde", PD_COMB_TILDE        , 1, 0}, //cannot scale
-	{"\\~",         PD_COMB_TILDE        , 1, 0},
+	//{"\\~",         PD_COMB_TILDE        , 1, 0}, does not work
 	{"\\breve",     PD_COMB_BREVE        , 1, 0},
 	{"\\dot",       PD_COMB_DOT          , 1, 0},	
 	{"\\ddot",      PD_COMB_DIAERESIS    , 1, 0}, 
